@@ -1,33 +1,31 @@
-# P1 骨架 · 你的 Agent 项目模板
+# P1 Skeleton · Data Analysis Agent
 
-一句话：用 System Prompt 给 Agent 定好角色和边界，跑通一个能多轮对话的骨架。
+One-liner: use a System Prompt to give the Agent a role and boundaries, and get a working multi-turn chat skeleton.
 
-> 默认就是本课主题 **求职助手 ResuMatch**（按目标岗位定制简历，红线=绝不编造经历）；想换选题改 `prompts.py` 即可。
+> Current theme: **DataSense**, a business/product data-analysis assistant (see `prompts.py`) — turns a business question + a dataset into a decision-ready finding, with a hard rule against fabricating numbers. This project started from a course skeleton whose original default theme was a job-hunt assistant (ResuMatch); that example and an optional stock-research example are kept for reference below.
 
-## 文件
+## Files
 
-| 文件 | 作用 |
+| File | Purpose |
 |------|------|
-| `prompts.py` | 只放 **System Prompt**（角色 / 能力 / 边界 / 风格 / 格式）。**默认范例：求职助手 ResuMatch**，要调角色只动这里。 |
-| `agent.py` | **Agent 定义**（`name="ResuMatch"`），从 `prompts.py` 引入提示词。 |
-| `main.py` | **命令行入口**：多轮对话循环 + `SQLiteSession` 记忆。 |
-| `prompts_resume.py` | 求职助手 ResuMatch **详版**（5 块写满），默认 `prompts.py` 由它精简而来。 |
-| `prompts_stock.py` | ⚠️ 可选·非本课默认：投研助手 EquityLens 模板，给想做股票方向的同学。 |
+| `prompts.py` | Only the **System Prompt** (role / capabilities / boundaries / style / format). Current theme: **DataSense** data-analysis assistant. Edit only this file to tune the role. |
+| `agent.py` | **Agent definition** (`name="DataSense"`), imports the prompt from `prompts.py`. |
+| `main.py` | **CLI entry point**: multi-turn chat loop + `SQLiteSession` memory. |
+| `prompts_resume.py` | Original course example: ResuMatch job-hunt assistant (full version), kept for reference. |
+| `prompts_stock.py` | Original course example: EquityLens stock-research assistant, kept for reference. |
 
-> 设计原则：**prompt 与逻辑分离**。以后打磨角色不动逻辑，加工具不动提示词。
+> Design principle: **prompt separated from logic**. Tuning the role doesn't touch the logic; adding tools doesn't touch the prompt.
 
-## 运行
+## Run
 
 ```bash
-cd unit1/lesson03/demo_code
-bash setup.sh
+bash setup.sh                # one-time: picks Python 3.10+, creates .venv, installs requirements.txt
 source .venv/bin/activate
-cd p1_skeleton
 python main.py
 ```
 
-## 改成你的选题
+## Iterating on the role
 
-1. 打开 `prompts.py`，把 `SYSTEM_PROMPT` 换成你选题的角色（照 5 块结构写）。
-2. `python main.py` 跑起来，多聊几句，边聊边改 `prompts.py`。
-3. 满意了 → 这就是你的 **P1 交付**。
+1. Edit `SYSTEM_PROMPT` in `prompts.py`, keeping the 5-block structure (role / capabilities / boundaries / style / format).
+2. Run `python main.py`, chat a bit, and adjust `prompts.py` as you go.
+3. No tools are wired in yet (that's a later lesson) — right now the agent can only reason in conversation about data you paste in or describe; it can't yet execute code, read files, or query a database itself. `prompts.py` is written assuming those tools land soon.
